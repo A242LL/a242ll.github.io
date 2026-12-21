@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توقّع إلغاء البطاقات الائتمانية | Credit Card Churn Prediction | عبدالله جمال</title>
+<meta name="description" content="مشروع علم بيانات يتوقّع إلغاء عملاء البطاقات الائتمانية بنموذج LightGBM، يكشف 291 من 325 عميل ألغوا. قصة تفاعلية بالعربي والإنجليزي من عبدالله جمال القصراوي. Credit card churn prediction project by Abdalla Gamal Elkasrawy: a LightGBM model that catches 291 of 325 customers who cancelled, told as an interactive story in Arabic and English.">
+<meta name="author" content="Abdalla Gamal Elkasrawy (عبدالله جمال القصراوي)">
+<meta name="keywords" content="credit card churn prediction, LightGBM, machine learning, data science, Kaggle BankChurners, توقع إلغاء البطاقات, تعلم آلة, علم البيانات, عبدالله جمال القصراوي, Abdalla Gamal Elkasrawy">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://a242ll.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a242ll.github.io/">
+<meta property="og:title" content="توقّع إلغاء البطاقات الائتمانية | Credit Card Churn Prediction">
+<meta property="og:description" content="Credit card churn prediction project by Abdalla Gamal Elkasrawy: a LightGBM model that catches 291 of 325 customers who cancelled, told as an interactive story in Arabic and English.">
+<meta property="og:image" content="https://a242ll.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_KW"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Credit Card Churn Prediction | توقّع إلغاء البطاقات الائتمانية">
+<meta name="twitter:description" content="Credit card churn prediction project by Abdalla Gamal Elkasrawy: a LightGBM model that catches 291 of 325 customers who cancelled, told as an interactive story in Arabic and English.">
+<meta name="twitter:image" content="https://a242ll.github.io/og.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "توقّع إلغاء البطاقات الائتمانية | Credit Card Churn Prediction", "url": "https://a242ll.github.io/", "inLanguage": ["ar", "en"], "description": "Credit card churn prediction project by Abdalla Gamal Elkasrawy: a LightGBM model that catches 291 of 325 customers who cancelled, told as an interactive story in Arabic and English.", "author": {"@type": "Person", "name": "Abdalla Gamal Elkasrawy", "alternateName": "عبدالله جمال القصراوي", "url": "https://www.linkedin.com/in/abdalla-g-a-elkasrawy-347946419", "sameAs": ["https://www.linkedin.com/in/abdalla-g-a-elkasrawy-347946419", "https://github.com/A242LL"]}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%230b0d1a%22/%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2224%22%20rx%3D%2220%22%20ry%3D%2210%22%20transform%3D%22rotate%28-25%2024%2024%29%22%20fill%3D%22none%22%20stroke%3D%22%23d8ff3e%22%20stroke-width%3D%222.6%22%20opacity%3D%22.4%22/%3E%3Cg%20transform%3D%22rotate%28-12%2022%2023%29%22%3E%3Crect%20x%3D%229.6%22%20y%3D%2215.6%22%20width%3D%2226%22%20height%3D%2217%22%20rx%3D%223.6%22%20fill%3D%22%230b0d1a%22/%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%2226%22%20height%3D%2217%22%20rx%3D%223.6%22%20fill%3D%22%23d8ff3e%22%20stroke%3D%22%230b0d1a%22%20stroke-width%3D%221.6%22/%3E%3Crect%20x%3D%2211.5%22%20y%3D%2218%22%20width%3D%225.6%22%20height%3D%224.2%22%20rx%3D%221.1%22%20fill%3D%22%230b0d1a%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2211.5%22%20y%3D%2225.4%22%20width%3D%2215%22%20height%3D%222.4%22%20rx%3D%221.2%22%20fill%3D%22%230b0d1a%22/%3E%3C/g%3E%3Cpath%20d%3D%22M5.9%2032.5A20%2010%20-25%201%200%2035.2%2011.7%22%20fill%3D%22none%22%20stroke%3D%22%23d8ff3e%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2235.2%22%20cy%3D%2211.7%22%20r%3D%225.6%22%20fill%3D%22%230b0d1a%22%20stroke%3D%22%23d8ff3e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2235.2%22%20cy%3D%2211.7%22%20r%3D%223.1%22%20fill%3D%22%23ff5b4d%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d1a;--glass:#11142acc;--glass2:#11142ae6;--ink:#eef0ff;--soft:#a9afd0;--soft2:#d3d8f5;--line:#ffffff1a;--chip:#ffffff12;--chip2:#ffffff33;--lime:#d8ff3e;--acc:#d8ff3e;--coral:#ff5b4d;--coral2:#ff8c82;--st1:#1a1f4a;--topg:#0b0d1aee;--mut:#7d86b8}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f3ef;--glass:#ffffffd9;--glass2:#fffffff0;--ink:#0b0d1a;--soft:#555a70;--soft2:#3a3f55;--line:#0b0d1a1a;--chip:#0b0d1a0d;--chip2:#0b0d1a33;--acc:#3f6600;--coral:#d93a2c;--coral2:#c2352a;--st1:#dfe4ff;--topg:#f4f3efee;--mut:#9aa3cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:root[lang=en] body{font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.65}
+h1,h2,h3{margin:0 0 .45em;line-height:1.2;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:19px}
+p{margin:0 0 1em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.n{font-family:"Space Grotesk",sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.soft{color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+.lime{color:var(--acc)}.coral{color:var(--coral)}
+code{font-family:ui-monospace,monospace;font-size:.85em;background:var(--chip);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 60% at 28% 45%,var(--st1) 0%,var(--bg) 70%);transition:background .4s}
+:root[dir=ltr] #stage{background:radial-gradient(60% 60% at 72% 45%,var(--st1) 0%,var(--bg) 70%)}
+#gl{width:100%;height:100%;display:block}
+#tap{position:fixed;z-index:3;left:0;top:0;font:700 15px "IBM Plex Sans Arabic",sans-serif;background:var(--coral);color:#fff;border:0;padding:6px 14px;border-radius:12px;cursor:pointer;box-shadow:0 4px 0 #a32a20,0 10px 20px #0008;transform:translate(-50%,-50%) rotate(8deg);transition:opacity .4s}
+#tap.off{opacity:0;pointer-events:none}
+.top{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px);background:linear-gradient(var(--topg),transparent)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:18px}
+.logo svg{width:40px;height:40px;flex:none}
+:root[data-theme=light] .logo svg{background:#0b0d1a;border-radius:12px;padding:2px}
+.tools{display:flex;align-items:center;gap:10px}
+.chap{font-size:14px;color:var(--soft);white-space:nowrap}
+.tb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--chip2);background:var(--glass);color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer}
+.tb svg{width:18px;height:18px}
+#bar{position:fixed;z-index:11;top:0;right:0;height:3px;width:0;background:linear-gradient(270deg,var(--lime),var(--coral))}
+:root[dir=ltr] #bar{right:auto;left:0;background:linear-gradient(90deg,var(--lime),var(--coral))}
+.dots{position:fixed;z-index:10;left:max(2vw,12px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+:root[dir=ltr] .dots{left:auto;right:max(2vw,12px)}
+.dots a{width:12px;height:12px;border-radius:50%;background:var(--chip2);display:block;transition:background .3s,transform .3s}
+.dots a.on{background:var(--lime);transform:scale(1.4)}
+@media(max-width:760px){.dots{display:none}.logo span,.chap{display:none}}
+</style>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+<div id="bar"></div>
+<button type="button" id="tap" aria-label="اضغط البطاقة عشان تسمع صوتها" data-en-aria="Press the card to hear it" data-en="Press me">اضغطني</button>
+<header class="top">
+  <a class="logo" href="#s0" aria-label="توقّع الإلغاء"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="20" ry="10" transform="rotate(-25 24 24)" fill="none" stroke="#d8ff3e" stroke-width="2.6" opacity=".4"/><g transform="rotate(-12 22 23)"><rect x="9.6" y="15.6" width="26" height="17" rx="3.6" fill="#0b0d1a"/><rect x="8" y="14" width="26" height="17" rx="3.6" fill="#d8ff3e" stroke="#0b0d1a" stroke-width="1.6"/><rect x="11.5" y="18" width="5.6" height="4.2" rx="1.1" fill="#0b0d1a" opacity=".5"/><rect x="11.5" y="25.4" width="15" height="2.4" rx="1.2" fill="#0b0d1a"/></g><path d="M5.9 32.5A20 10 -25 1 0 35.2 11.7" fill="none" stroke="#d8ff3e" stroke-width="2.6" stroke-linecap="round"/><circle cx="35.2" cy="11.7" r="5.6" fill="#0b0d1a" stroke="#d8ff3e" stroke-width="2"/><circle cx="35.2" cy="11.7" r="3.1" fill="#ff5b4d"/></svg><span data-en="Churn Catch">توقّع الإلغاء</span></a>
+  <div class="tools">
+    <span class="chap" id="chap"></span>
+    <button type="button" class="tb" id="lang" lang="en">English</button>
+    <button type="button" class="tb" id="theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="ticon" d=""/></svg><span id="tlab"></span></button>
+  </div>
+</header>
+<nav class="dots" id="dots" aria-label="فصول القصة"></nav>
+
+<style>
+main{position:relative;z-index:2}
+.step{min-height:100svh;display:flex;align-items:center;padding:110px max(5vw,16px) 80px}
+.step .c{width:min(500px,100%);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -30px #0008}
+.step .c.wide{width:min(620px,100%)}
+.kick{display:inline-block;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:8px}
+.big{font-size:clamp(48px,6vw,76px);line-height:1;display:block;margin:6px 0 10px}
+@media(max-width:760px){.step{align-items:flex-end;padding-bottom:40px}.step .c{background:var(--glass2)}}
+</style>
+<main>
+
+<style>
+#s0{align-items:flex-end;padding-bottom:12vh}
+#s0 .hero{max-width:620px}
+#s0 h1{font-size:clamp(40px,6.4vw,84px);line-height:1.08;margin-bottom:18px}
+#s0 h1 em{font-style:normal;color:var(--acc)}
+#s0 p{font-size:19px;color:var(--soft2);max-width:48ch}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--soft);font-size:15px;text-decoration:none}
+.cue i{width:26px;height:42px;border:2px solid var(--soft);border-radius:14px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--lime);transform:translateX(-50%);animation:sc 1.6s ease-in-out infinite}
+@keyframes sc{60%{top:22px;opacity:0}100%{top:8px;opacity:0}}
+@media(max-width:760px){#s0 .hero{background:linear-gradient(transparent,var(--glass2) 30%);padding-top:40px}}
+</style>
+<section class="step" id="s0" data-s="intro" data-t="البداية" data-te="Start">
+  <div class="hero">
+    <h1 data-en="The story of a customer about to cancel, <em>and how we caught them first.</em>">قصة عميل كان بيلغي بطاقته، <em>وكيف لقطناه قبل.</em></h1>
+    <p data-en="A data science project that predicts which credit card customers will cancel, so the bank can call them before they leave. Scroll, and the story moves with you.">مشروع علم بيانات يتوقّع منو من عملاء البطاقات الائتمانية بيلغي، عشان البنك يتصل فيه قبل ما يروح. انزل، والقصة تمشي معاك.</p>
+    <a class="cue" href="#s1"><i></i><span data-en="Scroll">انزل</span></a>
+  </div>
+</section>
+
+<section class="step" id="s1" data-s="orbit" data-t="العملاء" data-te="Customers">
+  <div class="c">
+    <span class="kick" data-en="Chapter 1">الفصل 1</span>
+    <h2 data-en="Every dot is a customer">كل نقطة عميل</h2>
+    <p data-en="Customers circle the card the way they circle the bank. Most stay, but some <span class=&quot;coral&quot;>drift away slowly</span>: they use the card less, then cancel and move to another bank.">العملاء يدورون حول البطاقة مثل ما يدورون حول البنك. أغلبهم باقين، بس فيه ناس <span class="coral">يبعدون شوي شوي</span>: يقللون استخدامهم، وبعدين يلغون ويروحون بنك ثاني.</p>
+    <p class="soft" style="margin:0" data-en="The bank only notices once the customer is gone, and winning a new customer costs far more than keeping one.">والبنك ما ينتبه إلا بعد ما يكون العميل راح. وجيب عميل جديد يكلّف أكثر بوايد من إنك تحافظ على الحالي.</p>
+  </div>
+</section>
+
+<style>
+.qa{display:grid;gap:14px;margin-top:6px}
+.qa div{border-inline-start:3px solid var(--lime);padding-inline-start:14px}
+.qa b{display:block}
+.qa span{color:var(--soft);font-size:15.5px}
+</style>
+<section class="step" id="s2" data-s="orbit" data-t="المشكلة" data-te="The question">
+  <div class="c">
+    <span class="kick" data-en="Chapter 2">الفصل 2</span>
+    <h2 data-en="The question: will this customer cancel?">السؤال: هل هالعميل بيلغي؟</h2>
+    <p data-en="There are two possible answers, cancel or stay, so this is a classification problem, not regression: we are not predicting a number.">الجواب واحد من اثنين: بيلغي أو بيبقى. فهذي مسألة تصنيف (Classification) مو انحدار، لأننا ما نتوقع رقم.</p>
+    <div class="qa">
+      <div><b data-en="Who uses the answer?">منو بيستخدم الجواب؟</b><span data-en="The bank's retention team, which has limited time and budget for calls.">فريق الاحتفاظ بالعملاء في البنك، ووقته وميزانيته للاتصال محدودة.</span></div>
+      <div><b data-en="What changes?">شنو بيتغير؟</b><span data-en="Instead of calling at random, they call the riskiest customers first and offer a fee waiver, cashback or a higher limit.">بدل الاتصال العشوائي، يتصلون بالأخطر أول ويعرضون عليه إعفاء من الرسوم أو كاش باك أو رفع الحد.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.clean{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.clean li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15.5px}
+.clean li i{font-style:normal;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap;margin-top:3px}
+.clean .x{background:#ff5b4d26;color:var(--coral2)}
+.clean .k{background:#d8ff3e2e;color:var(--acc)}
+.clean span{color:var(--soft)}
+</style>
+<section class="step" id="s3" data-s="grid" data-t="البيانات" data-te="The data">
+  <div class="c wide">
+    <span class="kick" data-en="Chapter 3">الفصل 3</span>
+    <h2 data-en="Lining the customers up">نرتب العملاء ونشوفهم</h2>
+    <p><span class="big n">10,127</span><span data-en="customers in the <a href=&quot;https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers&quot;>Credit Card Customers</a> data on Kaggle. Each row is one customer: age, income, card type, number of transactions, revolving balance and how often they contacted the bank.">عميل في بيانات <a href="https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers">Credit Card Customers</a> من Kaggle. كل صف عميل: عمره ودخله ونوع بطاقته وعدد عملياته ورصيده المدوّر وكم مرة تواصل مع البنك.</span></p>
+    <ul class="clean">
+      <li><i class="x" data-en="Dropped">شلناهم</i><div data-en="Two Naive_Bayes columns <span>were built from the answer itself; keeping them would let the model cheat.</span>">عمودين Naive_Bayes <span>ناتج نموذج قديم محسوب من الجواب، لو بقوا كان النموذج بيغش.</span></div></li>
+      <li><i class="x" data-en="Dropped">شلناه</i><div data-en="<code>CLIENTNUM</code> <span>is just an ID and teaches nothing.</span>"><code>CLIENTNUM</code> <span>رقم العميل ما يعلّم شي.</span></div></li>
+      <li><i class="x" data-en="Dropped">شلناه</i><div data-en="<code>Avg_Open_To_Buy</code> <span>equals the limit minus the revolving balance, exactly.</span>"><code>Avg_Open_To_Buy</code> <span>يساوي الحد ناقص الرصيد المدوّر بالضبط.</span></div></li>
+      <li><i class="k" data-en="Kept">خليناها</i><div data-en="The word Unknown <span>became its own category instead of deleting or guessing (7% to 15% of rows).</span>">كلمة Unknown <span>فئة لحالها بدل الحذف أو التخمين (7% إلى 15% من الصفوف).</span></div></li>
+      <li><i class="k" data-en="Clean">سليمة</i><div data-en="Values <span>no missing or duplicate rows, and every number makes sense.</span>">القيم <span>ما في ناقص ولا مكرر، والأرقام كلها منطقية.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="step" id="s4" data-s="bars" data-t="16%" data-te="16%">
+  <div class="c">
+    <span class="kick" data-en="Chapter 4">الفصل 4</span>
+    <h2 data-en="Only <span class=&quot;coral n&quot;>16%</span> cancelled">بس <span class="coral n">16%</span> ألغوا</h2>
+    <p data-en="The tall block is <span class=&quot;n&quot;>8,500</span> customers who stayed, and the short one is <span class=&quot;coral&quot;><span class=&quot;n&quot;>1,627</span> who cancelled</span>.">العمود الكبير <span class="n">8,500</span> عميل باقين، والصغير <span class="coral"><span class="n">1,627</span> ألغوا</span>.</p>
+    <p class="soft" style="margin:0" data-en="So a lazy model that says &quot;everyone stays&quot; gets 84% accuracy while catching nobody. That is why the number that matters here is Recall: of the customers who really cancelled, how many did we catch?">يعني نموذج كسول يقول "كلهم بيبقون" تطلع دقته 84% وهو ما مسك ولا واحد. عشان جذي القياس الأهم عندنا Recall: من اللي ألغوا فعلاً، كم واحد انمسك.</p>
+  </div>
+</section>
+
+<style>
+.sig{display:grid;gap:16px;margin-top:8px}
+.sig b{display:flex;justify-content:space-between;gap:10px;font-size:15.5px}
+.sig b .n{color:var(--coral)}
+.sig i{display:block;height:10px;border-radius:5px;background:var(--chip);margin-top:6px;overflow:hidden}
+.sig i::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(270deg,#ff8c82,var(--coral));border-radius:5px}
+</style>
+<section class="step" id="s5" data-s="bars" data-t="العلامات" data-te="Warning signs">
+  <div class="c">
+    <span class="kick" data-en="Chapter 5">الفصل 5</span>
+    <h2 data-en="3 warning signs">3 علامات قبل الإلغاء</h2>
+    <p class="soft" data-en="Share of customers who cancelled in each group.">نسبة اللي ألغوا في كل مجموعة.</p>
+    <div class="sig">
+      <div><b><span data-en="Few transactions (41 to 60 a year)">عمليات قليلة (41 إلى 60 بالسنة)</span><span class="n">37%</span></b><i style="--w:37%"></i></div>
+      <div><b><span data-en="Zero revolving balance">رصيد مدوّر صفر</span><span class="n">36%</span></b><i style="--w:36%"></i></div>
+      <div><b><span data-en="Contacted the bank 6 times">تواصل مع البنك 6 مرات</span><span class="n">100%</span></b><i style="--w:100%"></i></div>
+    </div>
+    <p class="small" style="margin:16px 0 0" data-en="Above 80 transactions only 1% cancelled. Gender and income barely matter, between 13% and 17%.">اللي فوق 80 عملية، 1% بس ألغوا. والجنس والدخل فرقهم صغير، بين 13% و 17%.</p>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tabs button,.pre button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--chip2);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--lime);color:#0b0d1a;border-color:var(--lime);font-weight:700}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:6px;font-size:15.5px}
+.ctl output{color:var(--acc);font-family:"Space Grotesk",sans-serif}
+input[type=range]{width:100%;height:44px;accent-color:var(--lime);cursor:pointer}
+:root[dir=rtl] input[type=range]{direction:ltr}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);direction:ltr;margin-top:-6px}
+.gauge{text-align:center;margin-top:10px}
+.gauge svg{width:100%;max-width:340px;height:auto;overflow:visible}
+.gauge .val{font-size:clamp(48px,6vw,64px);line-height:1;margin-top:4px}
+.gauge .who{font-size:14px;color:var(--soft);min-height:1.5em}
+.needle{transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-origin:260px 260px}
+</style>
+<section class="step" id="s6" data-s="calm" data-t="عداد الخطر" data-te="Risk meter">
+  <div class="c wide">
+    <span class="kick" data-en="Try it">جرّب بنفسك</span>
+    <h2 data-en="Risk meter">عداد الخطر</h2>
+    <p class="soft" style="margin:0" data-en="Pick a sign and move the slider. The meter shows the real share of customers with that value who cancelled.">اختر علامة وحرّك المؤشر، والعداد يعطيك نسبة اللي ألغوا فعلاً من العملاء اللي عندهم نفس القيمة.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="العلامة"></div>
+    <div class="ctl">
+      <label for="rng"><span id="rlab"></span><output id="rout"></output></label>
+      <input type="range" id="rng" min="0" max="6" step="1" value="5">
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="gauge">
+      <svg viewBox="0 0 520 290" aria-hidden="true">
+        <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#d8ff3e"/><stop offset=".5" stop-color="#ffd23e"/><stop offset="1" stop-color="#ff5b4d"/></linearGradient></defs>
+        <path d="M40 260A220 220 0 0 1 480 260" fill="none" style="stroke:var(--chip)" stroke-width="38" stroke-linecap="round"/>
+        <path d="M40 260A220 220 0 0 1 480 260" fill="none" stroke="url(#gg)" stroke-width="38" stroke-linecap="round" opacity=".9"/>
+        <g class="needle" id="needle"><path d="M255 260 L260 92 L265 260Z" style="fill:var(--ink)"/><circle cx="260" cy="260" r="16" style="fill:var(--ink)"/><circle cx="260" cy="260" r="6" style="fill:var(--bg)"/></g>
+      </svg>
+      <div class="val n" id="gval">0%</div>
+      <div class="who" id="gwho"></div>
+    </div>
+    <p class="small" id="note" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+<style>
+.race{display:grid;gap:12px;margin:14px 0 4px}
+.race div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.3em;gap:12px;align-items:center;font-size:15px}
+.race i{display:block;height:12px;border-radius:6px;background:var(--chip);overflow:hidden}
+.race i::after{content:"";display:block;height:100%;width:var(--w);background:var(--mut);border-radius:6px}
+.race .w i::after{background:var(--lime)}
+.race .w{font-weight:700}
+.race .n{text-align:end}
+</style>
+<section class="step" id="s7" data-s="caught" data-t="النموذج الأول" data-te="First model">
+  <div class="c">
+    <span class="kick" data-en="Chapter 6">الفصل 6</span>
+    <h2 data-en="The first model catches 3 in 4">النموذج الأول يمسك 3 من 4</h2>
+    <p data-en="We trained 3 models on 80% of the data and tested them on the 20% they never saw. Random Forest (300 decision trees that vote) came out on top.">دربنا 3 نماذج على 80% من البيانات واختبرناهم على 20% ما شافوها. Random Forest (300 شجرة قرار تصوّت مع بعض) طلع الأحسن.</p>
+    <p><span class="big n lime">239 / 325</span><span data-en="of the customers who really cancelled were caught: the lime dots around the card. The red ones far away slipped through.">من العملاء اللي ألغوا فعلاً كشفهم، وهم النقاط الليمونية حول البطاقة. والحمر اللي بعيد هم اللي فاتوه.</span></p>
+    <div class="race">
+      <div><span data-en="Lazy model">النموذج الكسول</span><i style="--w:0%"></i><span class="n">0%</span></div>
+      <div><span>Logistic Regression</span><i style="--w:81.8%"></i><span class="n">81.8%</span></div>
+      <div class="w"><span>Random Forest</span><i style="--w:73.5%"></i><span class="n">73.5%</span></div>
+    </div>
+    <p class="small" style="margin:6px 0 0" data-en="Recall for each model. Logistic Regression caught a bit more, but almost half its alerts were false (Precision 53%). Random Forest was right 92% of the time.">Recall لكل نموذج. Logistic Regression مسك أكثر بشوي، بس نص تنبيهاته تقريباً كاذبة (Precision 53%). و Random Forest صادق في 92% من تنبيهاته.</p>
+  </div>
+</section>
+
+<style>
+.imps{display:grid;gap:14px;margin-top:10px}
+.imps>div{background:var(--chip);border-radius:16px;padding:14px 16px}
+.imps b{display:block;font-size:16px}
+.imps span{display:block;color:var(--soft);font-size:15px}
+.imps .row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.imps .row .n{font-size:24px;color:var(--acc)}
+.imps .row s{color:var(--soft);text-decoration-thickness:2px}
+</style>
+<section class="step" id="s8" data-s="caught2" data-t="التحسين" data-te="Improving it">
+  <div class="c wide">
+    <span class="kick" data-en="Chapter 7">الفصل 7</span>
+    <h2 data-en="Then we pushed it further">بعدين حسّناه</h2>
+    <p class="soft" data-en="Three questions after the first result. Watch more dots turn lime.">بعد النتيجة الأولى سألنا 3 أسئلة. شوف النقاط الليمونية كيف زادت.</p>
+    <div class="imps">
+      <div><b data-en="1. What if we lower the threshold?">1. لو نزلنا العتبة؟</b><span data-en="At 0.3 instead of 0.5, Random Forest catches 292 instead of 239. The cost: 351 calls instead of 259.">عند 0.3 بدل 0.5، Random Forest يمسك 292 بدل 239. والثمن 351 اتصال بدل 259.</span></div>
+      <div><b data-en="2. Is Gradient Boosting better?">2. هل Gradient Boosting أحسن؟</b><span data-en="Yes, clearly. LightGBM builds trees one after another, each fixing the last one's mistakes.">إي، وبوضوح. LightGBM يبني الأشجار ورا بعض، وكل شجرة تصلح أغلاط اللي قبلها.</span><div class="row"><s class="n" style="font-size:18px">239</s><span class="n">291 / 325</span></div></div>
+      <div><b data-en="3. Does it lean on the contacts column?">3. هل يعتمد على عمود التواصل؟</b><span data-en="We removed the column that might be recorded at the moment of cancelling. Almost nothing changed, so the model does not depend on it, and we dropped it.">شلنا العمود اللي ممكن ينسجل وقت الإلغاء نفسه، وتقريباً ما تغير شي. يعني النموذج ما يعتمد عليه، فشلناه.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;direction:ltr;margin:12px 0 16px}
+.mat div{border-radius:14px;padding:14px}
+:root[dir=rtl] .mat div{direction:rtl}
+.mat .n{font-size:30px;line-height:1;display:block}
+.mat span{font-size:13.5px}
+.mat .g{background:#d8ff3e2e;color:var(--acc)}
+.mat .r{background:#ff5b4d1f;color:var(--coral2)}
+.imp{display:grid;gap:7px}
+.imp div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 3em;gap:10px;align-items:center}
+.imp code{background:none;padding:0;font-size:12.5px;text-align:end}
+.imp i{display:block;height:10px;border-radius:5px;background:var(--mut);width:var(--w)}
+.imp div:nth-child(-n+3) i{background:var(--lime)}
+.imp .n{font-size:13px;color:var(--soft);text-align:end}
+</style>
+<section class="step" id="s9" data-s="caught2" data-t="النموذج النهائي" data-te="Final model">
+  <div class="c wide">
+    <span class="kick" data-en="Chapter 8">الفصل 8</span>
+    <h2 data-en="Final model: LightGBM catches 9 in 10">النموذج النهائي: LightGBM يمسك 9 من 10</h2>
+    <div class="mat">
+      <div class="g"><b class="n">1,672</b><span data-en="Stayed, predicted right">باقي، وتوقّعه صح</span></div>
+      <div class="r"><b class="n">29</b><span data-en="False alarm">إنذار كاذب</span></div>
+      <div class="r"><b class="n">34</b><span data-en="Cancelled, missed">ألغى، وفاته</span></div>
+      <div class="g"><b class="n">291</b><span data-en="Cancelled, caught">ألغى، وكشفه</span></div>
+    </div>
+    <p class="soft" data-en="Recall <span class=&quot;n lime&quot;>89.5%</span>, Precision <span class=&quot;n lime&quot;>90.9%</span>, accuracy <span class=&quot;n&quot;>96.9%</span>. Compared with Random Forest: 52 more customers caught for only 9 more false alarms. What it relies on most:">Recall <span class="n lime">89.5%</span> و Precision <span class="n lime">90.9%</span> ودقة <span class="n">96.9%</span>. مقارنة بـ Random Forest: مسك 52 عميل زيادة مقابل 9 إنذارات كاذبة زيادة بس. وأكثر شي يعتمد عليه:</p>
+    <div class="imp" id="imp"></div>
+    <p class="small" style="margin:10px 0 0" data-en="Share of the model's total gain from each feature.">نصيب كل ميزة من مجموع أهمية النموذج (gain).</p>
+  </div>
+</section>
+
+<style>
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.lv{display:grid;gap:4px 22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv .ctl label{margin:0;font-size:15px}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:6px 0 12px;padding:16px;border-radius:18px;background:var(--chip)}
+.res .n{font-size:clamp(44px,5vw,60px);line-height:1}
+.res b{display:block;font-size:17px}
+.res span{color:var(--soft);font-size:14.5px}
+#lstat{font-size:14px;color:var(--soft)}
+</style>
+<section class="step" id="s10" data-s="live" data-t="جرّب النموذج" data-te="Try the model">
+  <div class="c wide">
+    <span class="kick" data-en="The real model, in your browser">النموذج الحقيقي، في متصفحك</span>
+    <h2 data-en="Build a customer and see the risk">سوّ عميل وشوف الخطر</h2>
+    <p class="soft" style="margin:0" data-en="This is the final LightGBM model (500 trees) running in the page. Change the six things it relies on most; everything else stays at the typical value. The card turns red as the risk rises.">هذا النموذج النهائي نفسه (LightGBM، 500 شجرة) يشتغل داخل الصفحة. غيّر أهم 6 أشياء يعتمد عليها، والباقي ياخذ القيمة المعتادة. والبطاقة تحمر كل ما زاد الخطر.</p>
+    <div class="pre"><button type="button" id="p-stay" data-en="Typical customer who stayed">عميل عادي باقي</button><button type="button" id="p-left" data-en="Typical customer who left">عميل عادي ألغى</button></div>
+    <div class="res" aria-live="polite"><span class="n" id="lprob">…</span><div><b id="lverd"></b><span id="lstat" data-en="Loading the model…">يحمّل النموذج…</span></div></div>
+    <div class="lv" id="lv"></div>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;counter-reset:u}
+.flow div{background:var(--chip);border-radius:16px;padding:14px 16px}
+.flow b{display:flex;align-items:center;gap:8px}
+.flow b::before{counter-increment:u;content:counter(u);width:26px;height:26px;border-radius:50%;background:var(--lime);color:#0b0d1a;display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif}
+.flow span{font-size:14.5px;color:var(--soft)}
+</style>
+<section class="step" id="s11" data-s="calm" data-t="الاستخدام" data-te="In practice">
+  <div class="c">
+    <span class="kick" data-en="Chapter 9">الفصل 9</span>
+    <h2 data-en="Every month at the bank">كل شهر في البنك</h2>
+    <div class="flow">
+      <div><b data-en="Run">شغّل</b><span data-en="the model on every customer.">النموذج على كل العملاء.</span></div>
+      <div><b data-en="Rank">رتّب</b><span data-en="each customer gets a chance of cancelling.">كل عميل ياخذ احتمال إلغاء.</span></div>
+      <div><b data-en="Pick">اختار</b><span data-en="the riskiest, as many as the team can call.">الأخطر على قد وقت الفريق.</span></div>
+      <div><b data-en="Call">اتصل</b><span data-en="with an offer before they cancel.">بعرض قبل ما يلغي.</span></div>
+    </div>
+    <h3 style="margin-top:22px" data-en="Limits">حدود المشروع</h3>
+    <p class="soft" style="margin:0 0 8px" data-en="The data comes from a US bank, in dollars, so the experiment has to be repeated on data from a Kuwaiti bank before real use.">البيانات من بنك أمريكي ومبالغها بالدولار، فلازم تنعاد التجربة على بيانات بنك كويتي قبل أي استخدام فعلي.</p>
+    <p class="soft" style="margin:0" data-en="Results shift a little between library versions (scikit-learn, LightGBM), but the order of the models stays the same.">والأرقام تتغير شوي مع نسخ المكتبات (scikit-learn و LightGBM)، بس الترتيب بين النماذج يبقى نفسه.</p>
+  </div>
+</section>
+
+<style>
+.vid{border-radius:16px;overflow:hidden;background:#000;margin-top:10px}
+.vid video{display:block;width:100%;aspect-ratio:16/9}
+</style>
+<section class="step" id="s12" data-s="calm" data-t="الفيديو" data-te="Video">
+  <div class="c wide">
+    <span class="kick" data-en="In a minute">في دقيقة</span>
+    <h2 data-en="The whole story on video (in Arabic)">القصة كاملة بالفيديو</h2>
+    <div class="vid"><video id="vid" src="explainer.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--chip);border-radius:14px;padding:12px 14px}
+.facts span{display:block;font-size:13px;color:var(--soft)}
+.facts b{display:block;font-size:16px;line-height:1.4}
+.facts .n{font-size:22px}
+@media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lk a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--lime);color:#0b0d1a;border-radius:14px;padding:14px 16px;text-decoration:none;font-weight:700;min-height:56px}
+:root[dir=ltr] .lk .ar{transform:scaleX(-1)}
+@media(max-width:520px){.lk{grid-template-columns:minmax(0,1fr)}}
+.contact{margin-top:18px;padding:16px;border-radius:16px;border:1px solid var(--chip2)}
+.contact h3{margin-bottom:8px}
+.contact .ln{display:flex;flex-wrap:wrap;gap:10px}
+.contact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--chip);text-decoration:none;font-weight:700}
+.contact a svg{width:18px;height:18px}
+.contact .em{direction:ltr;unicode-bidi:isolate}
+footer{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer svg{width:46px;height:46px;flex:none}
+:root[data-theme=light] footer svg{background:#0b0d1a;border-radius:12px;padding:3px}
+footer b{color:var(--ink)}
+</style>
+<section class="step" id="s13" data-s="end" data-t="فكرة المشروع" data-te="The idea">
+  <div class="c wide">
+    <span class="kick" data-en="Summary">الخلاصة</span>
+    <h2 data-en="The idea behind the project">فكرة المشروع</h2>
+    <p data-en="Banks lose credit card customers without noticing. This project builds a machine learning model that reads each customer's data (how many transactions, revolving balance, how activity changed over the year) and gives them a chance of cancelling.">البنوك تخسر عملاء البطاقات الائتمانية بدون ما تنتبه. هذا المشروع يبني نموذج تعلم آلة يقرا بيانات كل عميل (كم عملية سوى، كم رصيده المدوّر، كيف تغير نشاطه خلال السنة) ويعطيه احتمال إنه يلغي.</p>
+    <p data-en="The retention team takes the list every month and calls the riskiest first. On the test data the final model caught <span class=&quot;lime&quot;>about 9 in 10</span> customers who cancelled, and <span class=&quot;lime&quot;>91%</span> of its alerts were right.">فريق الاحتفاظ ياخذ القائمة كل شهر ويتصل بالأخطر أول. على بيانات الاختبار، النموذج النهائي كشف <span class="lime">تقريباً 9 من كل 10</span> عملاء ألغوا، و <span class="lime">91%</span> من تنبيهاته كانت صحيحة.</p>
+    <div class="facts">
+      <div><span data-en="Field">المجال</span><b>FinTech</b></div>
+      <div><span data-en="Problem type">نوع المسألة</span><b data-en="Classification">تصنيف</b></div>
+      <div><span data-en="Final model">النموذج النهائي</span><b>LightGBM</b></div>
+      <div><span data-en="Customers">البيانات</span><b class="n">10,127</b></div>
+      <div><span>Recall</span><b class="n">89.5%</b></div>
+      <div><span>Precision</span><b class="n">90.9%</b></div>
+    </div>
+    <div class="lk">
+      <a href="https://colab.research.google.com/drive/1CL2wTRNt0Sqs5IyHWJYL0s220X2OiRNx"><span data-en="Notebook on Colab">النوتبوك على Colab</span><span class="ar">←</span></a>
+      <a href="https://www.kaggle.com/datasets/sakshigoyal7/credit-card-customers"><span data-en="Data on Kaggle">البيانات على Kaggle</span><span class="ar">←</span></a>
+    </div>
+    <div class="contact">
+      <h3 data-en="Get in touch">تواصل معاي</h3>
+      <div class="ln">
+        <a href="https://www.linkedin.com/in/abdalla-g-a-elkasrawy-347946419"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06C20.6 8.64 21 11.2 21 14.5V21h-4v-5.8c0-1.38-.03-3.16-1.93-3.16-1.93 0-2.22 1.5-2.22 3.06V21H9z"/></svg>LinkedIn</a>
+        <a href="mailto:abduallagamal555@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="em">abduallagamal555@gmail.com</span></a>
+      </div>
+    </div>
+    <footer><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="20" ry="10" transform="rotate(-25 24 24)" fill="none" stroke="#d8ff3e" stroke-width="2.6" opacity=".4"/><g transform="rotate(-12 22 23)"><rect x="9.6" y="15.6" width="26" height="17" rx="3.6" fill="#0b0d1a"/><rect x="8" y="14" width="26" height="17" rx="3.6" fill="#d8ff3e" stroke="#0b0d1a" stroke-width="1.6"/><rect x="11.5" y="18" width="5.6" height="4.2" rx="1.1" fill="#0b0d1a" opacity=".5"/><rect x="11.5" y="25.4" width="15" height="2.4" rx="1.2" fill="#0b0d1a"/></g><path d="M5.9 32.5A20 10 -25 1 0 35.2 11.7" fill="none" stroke="#d8ff3e" stroke-width="2.6" stroke-linecap="round"/><circle cx="35.2" cy="11.7" r="5.6" fill="#0b0d1a" stroke="#d8ff3e" stroke-width="2"/><circle cx="35.2" cy="11.7" r="3.1" fill="#ff5b4d"/></svg><span><b data-en="Churn Catch">توقّع الإلغاء</b><br><span data-en="Abdalla Gamal · Python, pandas, scikit-learn, LightGBM">عبدالله جمال · Abdalla Gamal · Python, pandas, scikit-learn, LightGBM</span></span></footer>
+  </div>
+</section>
+
+  <section aria-label="About this project in English" lang="en" dir="ltr" style="position:relative;z-index:2;max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 70px;color:var(--soft);font-size:15px;line-height:1.7">
+    <p style="margin:0">Credit card churn prediction, a data science project by Abdalla Gamal Elkasrawy. Using 10,127 customers from the Kaggle BankChurners data, a LightGBM model predicts which credit card customers will cancel so a bank's retention team can call them first. On held-out test data it caught 291 of 325 customers who cancelled (recall 89.5%, precision 90.9%, accuracy 96.9%), up from 239 with a first Random Forest model.</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const steps = [...document.querySelectorAll('.step')];
+  let EN = false;
+  const L = (ar, en) => EN ? en : ar;
+
+  // ---------- chapters ----------
+  const drawDots = () => { $('dots').innerHTML = steps.map(s => `<a href="#${s.id}" aria-label="${L(s.dataset.t, s.dataset.te)}" title="${L(s.dataset.t, s.dataset.te)}"></a>`).join(''); };
+  drawDots();
+  let state = 'intro', curStep = 0;
+  const setStep = i => {
+    curStep = i; state = steps[i].dataset.s;
+    [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === i));
+    $('chap').textContent = L(steps[i].dataset.t, steps[i].dataset.te);
+    $('tap').classList.toggle('off', i > 1);
+    if (steps[i].id !== 's12') $('vid').pause();
+  };
+  const stepObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStep(steps.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
+  steps.forEach(s => stepObs.observe(s));
+  setStep(0);
+  const onScroll = () => { const h = document.documentElement; $('bar').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - innerHeight) * 100) + '%'; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---------- sound ----------
+  let ac = null;
+  const chime = () => {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const now = ac.currentTime, master = ac.createGain();
+      master.gain.value = .5; master.connect(ac.destination);
+      const len = ac.sampleRate * .18, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / len) * .35;
+      const ns = ac.createBufferSource(), bp = ac.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.setValueAtTime(900, now); bp.frequency.exponentialRampToValueAtTime(4200, now + .18); bp.Q.value = 1.2;
+      ns.buffer = buf; ns.connect(bp).connect(master); ns.start(now);
+      [[1318.5, .16, .12], [1760, .30, .22], [2637, .48, .5]].forEach(([f, t0, dur], i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = i === 2 ? 'sine' : 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, now + t0); g.gain.linearRampToValueAtTime(i === 2 ? .12 : .22, now + t0 + .01);
+        g.gain.exponentialRampToValueAtTime(.0001, now + t0 + dur);
+        o.connect(g).connect(master); o.start(now + t0); o.stop(now + t0 + dur + .05);
+      });
+    } catch (e) {}
+  };
+
+  // ---------- 3D stage ----------
+  let hit = chime, setThemeColors = () => {}, setRisk = () => {}, resizeStage = () => {};
+  const tap = $('tap');
+  const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } })();
+  if (!window.THREE || !webgl) { tap.style.left = '30%'; tap.style.top = '40%'; }
+  else {
+    const T = THREE, cv = $('gl');
+    const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(38, 1, .1, 100);
+    camera.position.set(0, 0, 13);
+    scene.add(new T.AmbientLight(0xffffff, .5));
+    const key = new T.DirectionalLight(0xffffff, .95); key.position.set(3, 5, 6); scene.add(key);
+    const rim = new T.PointLight(0xff5b4d, 1.2, 30); rim.position.set(-5, -3, 4); scene.add(rim);
+    const rim2 = new T.PointLight(0x7d8bff, 1, 30); rim2.position.set(5, 3, -3); scene.add(rim2);
+    const world = new T.Group(); scene.add(world);
+
+    const fc = document.createElement('canvas'); fc.width = 1024; fc.height = 644;
+    const g = fc.getContext('2d'), rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    const grd = g.createLinearGradient(0, 0, 1024, 644); grd.addColorStop(0, '#f2ff8a'); grd.addColorStop(.55, '#d8ff3e'); grd.addColorStop(1, '#9fe81f');
+    g.fillStyle = grd; g.fillRect(0, 0, 1024, 644);
+    g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.moveTo(0, 480); g.bezierCurveTo(300, 360, 660, 660, 1024, 450); g.lineTo(1024, 644); g.lineTo(0, 644); g.fill();
+    const cg = g.createLinearGradient(84, 150, 240, 270); cg.addColorStop(0, '#f6f6f0'); cg.addColorStop(1, '#a6a9a2');
+    g.fillStyle = cg; rr(84, 150, 156, 120, 22); g.fill();
+    g.strokeStyle = '#8b8e87'; g.lineWidth = 3; g.beginPath(); g.moveTo(84, 210); g.lineTo(240, 210); [126, 162, 198].forEach(x => { g.moveTo(x, 150); g.lineTo(x, 270); }); g.stroke();
+    g.strokeStyle = '#0b0d1a'; g.globalAlpha = .7; g.lineWidth = 10; g.lineCap = 'round';
+    [60, 96, 132].forEach(r => { g.beginPath(); g.arc(840, 210, r, -0.7, 0.7); g.stroke(); });
+    g.globalAlpha = .82; g.fillStyle = '#0b0d1a'; [84, 282, 480, 678].forEach(x => { rr(x, 372, 162, 36, 18); g.fill(); });
+    g.globalAlpha = .45; rr(84, 500, 360, 30, 15); g.fill();
+    g.globalAlpha = .75; g.beginPath(); g.arc(830, 534, 48, 0, Math.PI * 2); g.fill(); g.globalAlpha = .4; g.beginPath(); g.arc(894, 534, 48, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1;
+    const tex = new T.CanvasTexture(fc); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8;
+    const CW = 3.4, CH = 2.14, CR = .2, sh = new T.Shape();
+    sh.moveTo(-CW / 2 + CR, -CH / 2); sh.lineTo(CW / 2 - CR, -CH / 2); sh.quadraticCurveTo(CW / 2, -CH / 2, CW / 2, -CH / 2 + CR);
+    sh.lineTo(CW / 2, CH / 2 - CR); sh.quadraticCurveTo(CW / 2, CH / 2, CW / 2 - CR, CH / 2); sh.lineTo(-CW / 2 + CR, CH / 2);
+    sh.quadraticCurveTo(-CW / 2, CH / 2, -CW / 2, CH / 2 - CR); sh.lineTo(-CW / 2, -CH / 2 + CR); sh.quadraticCurveTo(-CW / 2, -CH / 2, -CW / 2 + CR, -CH / 2);
+    const geo = new T.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 5, curveSegments: 12 });
+    geo.center(); tex.repeat.set(1 / CW, 1 / CH); tex.offset.set(.5, .5);
+    const faceMat = new T.MeshStandardMaterial({ map: tex, roughness: .32, metalness: .15, emissive: new T.Color(0xff2a1a), emissiveIntensity: 0 });
+    const card = new T.Mesh(geo, [faceMat, new T.MeshStandardMaterial({ color: 0x8fcf1a, roughness: .4, metalness: .5 })]);
+    const cardG = new T.Group(); cardG.add(card); world.add(cardG);
+    let risk = 0, riskT = 0;
+    setRisk = p => { riskT = p; };
+
+    const dc = document.createElement('canvas'); dc.width = dc.height = 64;
+    const dg = dc.getContext('2d'), drg = dg.createRadialGradient(32, 32, 0, 32, 32, 32); drg.addColorStop(0, '#fff'); drg.addColorStop(.45, '#fff'); drg.addColorStop(1, 'rgba(255,255,255,0)');
+    dg.fillStyle = drg; dg.fillRect(0, 0, 64, 64);
+    const N = 1000;
+    const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    const pgeo = new T.BufferGeometry(); pgeo.setAttribute('position', new T.BufferAttribute(pos, 3)); pgeo.setAttribute('color', new T.BufferAttribute(col, 3));
+    const pts = new T.Points(pgeo, new T.PointsMaterial({ size: .13, map: new T.CanvasTexture(dc), vertexColors: true, transparent: true, depthWrite: false }));
+    world.add(pts);
+    const COL = { stay: new T.Color(0xc9d2ff), dim: new T.Color(0x4a5280), run: new T.Color(0xff5b4d), far: new T.Color(0x5a2a3a), caught: new T.Color(0xd8ff3e) };
+    setThemeColors = light => {
+      const m = light ? { stay: 0x3346c9, dim: 0xa7aed6, run: 0xe8402f, far: 0xeab0a8, caught: 0x6fae00 } : { stay: 0xc9d2ff, dim: 0x4a5280, run: 0xff5b4d, far: 0x5a2a3a, caught: 0xd8ff3e };
+      for (const k in m) COL[k].setHex(m[k]);
+      pts.material.blending = light ? T.NormalBlending : T.AdditiveBlending; pts.material.needsUpdate = true;
+    };
+    const P = [];
+    let ci = 0, si = 0;
+    for (let i = 0; i < N; i++) {
+      const churn = (i * 37) % 100 < 16;
+      P.push({ churn, k: churn ? ci++ : si++, a: Math.random() * Math.PI * 2, r: 2.6 + Math.random() * 1.9, h: (Math.random() + Math.random() + Math.random() - 1.5) * .5,
+        sp: .0012 + Math.random() * .0025, ph: Math.random() * 3, x: (Math.random() - .5) * 14, y: (Math.random() - .5) * 9, z: (Math.random() - .5) * 6, cr: .5, cg: .5, cb: .9 });
+    }
+    const NC = ci, NS = si;
+    const tilt = .42, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const orbitPos = (a, r, h, out) => { const x = Math.cos(a) * r, z = Math.sin(a) * r; out[0] = x; out[1] = h * ct - z * st; out[2] = h * st + z * ct; };
+    const tmp = [0, 0, 0];
+    let t = 0;
+    const CATCH = { caught: .735, caught2: .895, live: .895, calm: .895, end: .895 };
+    const target = (p, s) => {
+      if (s === 'grid') {
+        const cols = 40, idx = (p.churn ? NS + p.k : p.k), sh2 = (idx * 613) % N;
+        const c = sh2 % cols, r = Math.floor(sh2 / cols);
+        tmp[0] = (c - cols / 2 + .5) * .17; tmp[1] = (12 - r) * .17 - .6; tmp[2] = -.5;
+        return p.churn ? COL.run : COL.stay;
+      }
+      if (s === 'bars') {
+        const n = p.k, W = 10, D = 4, per = W * D;
+        const layer = Math.floor(n / per), m = n % per, wx = m % W, dz = Math.floor(m / W);
+        tmp[0] = (p.churn ? 1.3 : -1.3) + (wx - W / 2 + .5) * .13; tmp[1] = -2.1 + layer * .13; tmp[2] = (dz - D / 2 + .5) * .13;
+        return p.churn ? COL.run : COL.stay;
+      }
+      if (s in CATCH) {
+        if (!p.churn) { orbitPos(p.a, p.r + .6, p.h, tmp); return COL.dim; }
+        if (p.k / NC < CATCH[s]) { orbitPos(p.a * 1.6, 2.6 + (p.k % 5) * .06, p.h * .3, tmp); return COL.caught; }
+        orbitPos(p.a, 6.5 + (p.k % 7) * .35, p.h * 2, tmp); return COL.far;
+      }
+      const drift = p.churn ? ((t * .35 + p.ph) % 3) * (s === 'orbit' ? 1 : .4) : 0;
+      orbitPos(p.a, p.r + drift, p.h, tmp);
+      return p.churn ? COL.run : COL.stay;
+    };
+    const CARD = { intro: { y: .3, s: 1, z: 0 }, orbit: { y: .2, s: .9, z: 0 }, grid: { y: 2.75, s: .5, z: .8 }, bars: { y: 1.6, s: .5, z: -1 },
+      caught: { y: .15, s: .95, z: 0 }, caught2: { y: .15, s: .95, z: 0 }, live: { y: .15, s: 1.05, z: .5 }, calm: { y: .15, s: .85, z: 0 }, end: { y: .15, s: 1, z: 0 } };
+    const cc = { y: .3, s: 1, z: 0 };
+    let W = 1, H = 1, offX = 0, mob = false;
+    const size = () => {
+      W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
+      camera.aspect = W / H; camera.updateProjectionMatrix();
+      mob = W < 760;
+      camera.position.z = mob ? 17 : 13;
+      const visH = 2 * camera.position.z * Math.tan(19 * Math.PI / 180), visW = visH * camera.aspect;
+      offX = mob ? 0 : visW * .22 * (root.dir === 'ltr' ? 1 : -1);
+    };
+    resizeStage = size;
+    addEventListener('resize', size); size();
+
+    let yaw = 0, px = 0, py = 0, tx = 0, ty = 0, spin = 0, spinV = 0, flash = 0, drag = null, dragRY = 0, dragRX = 0;
+    const ray = new T.Raycaster(), mv = new T.Vector2();
+    const UI = '.c,.hero,a,button,input,video,.top,.dots';
+    const overCard = (x, y) => { mv.set(x / W * 2 - 1, -(y / H) * 2 + 1); ray.setFromCamera(mv, camera); return ray.intersectObject(card).length > 0; };
+    addEventListener('pointermove', e => {
+      tx = e.clientX / W - .5; ty = e.clientY / H - .5;
+      if (drag) { dragRY = drag.ry + (e.clientX - drag.x) * .012; dragRX = drag.rx + (e.clientY - drag.y) * .008; drag.moved ||= Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6; }
+    }, { passive: true });
+    addEventListener('pointerdown', e => { if (e.target.closest(UI)) return; if (overCard(e.clientX, e.clientY)) drag = { x: e.clientX, y: e.clientY, ry: dragRY, rx: dragRX, moved: false }; });
+    addEventListener('pointerup', () => { if (drag && !drag.moved) hit(); drag = null; });
+    addEventListener('mousemove', e => { document.body.style.cursor = !e.target.closest(UI) && overCard(e.clientX, e.clientY) ? 'pointer' : ''; }, { passive: true });
+    hit = () => { chime(); spinV += Math.PI * 2; flash = 1; };
+
+    const v3 = new T.Vector3(), corner = new T.Vector3(CW / 2 - .1, CH / 2, .05);
+    let last = performance.now();
+    const frame = now => {
+      const dt = Math.min(50, now - last) / 16.67; last = now; t += .016 * dt;
+      const k = reduce ? 1 : 1 - Math.pow(1 - .055, dt);
+      px += (tx - px) * .05 * dt; py += (ty - py) * .05 * dt;
+      if (!drag) { dragRY *= .96; dragRX *= .96; }
+      const add = Math.min(spinV, .2 * dt + spinV * .05); spinV -= add; spin += add; flash *= .96;
+      risk += ((state === 'live' ? riskT : 0) - risk) * k;
+      faceMat.emissiveIntensity = risk * .85; faceMat.color.setRGB(1, 1 - risk * .55, 1 - risk * .7);
+      const C = CARD[state] || CARD.calm;
+      cc.y += (C.y - cc.y) * k; cc.s += (C.s - cc.s) * k; cc.z += (C.z - cc.z) * k;
+      world.position.x += (offX - world.position.x) * k;
+      world.position.y = mob ? 1.9 : 0;
+      cardG.position.set(0, cc.y + Math.sin(t * 1.1) * .1, cc.z); cardG.scale.setScalar(cc.s);
+      const endSpin = state === 'end' ? t * .6 : 0;
+      card.rotation.set(-.12 + py * .4 + dragRX + Math.sin(t * .7) * .05, -.35 + px * .7 + dragRY + spin + endSpin + Math.sin(t * .5) * .12, .06);
+      yaw += ((state === 'bars' ? -.6 : state === 'grid' ? -.18 : 0) - yaw) * k;
+      world.rotation.y = px * .12 + yaw; world.rotation.x = py * .06 + (state === 'bars' ? .12 : 0);
+      for (let i = 0; i < N; i++) {
+        const p = P[i]; p.a += p.sp * dt;
+        const c = target(p, state);
+        p.x += (tmp[0] - p.x) * k; p.y += (tmp[1] - p.y) * k; p.z += (tmp[2] - p.z) * k;
+        let r = c.r, gg = c.g, b = c.b;
+        if (flash > .05 && p.churn) { r += (COL.caught.r - r) * flash; gg += (COL.caught.g - gg) * flash; b += (COL.caught.b - b) * flash; }
+        p.cr += (r - p.cr) * k; p.cg += (gg - p.cg) * k; p.cb += (b - p.cb) * k;
+        pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
+        col[i * 3] = p.cr; col[i * 3 + 1] = p.cg; col[i * 3 + 2] = p.cb;
+      }
+      pgeo.attributes.position.needsUpdate = true; pgeo.attributes.color.needsUpdate = true;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+      card.updateMatrixWorld(); v3.copy(corner).applyMatrix4(card.matrixWorld).project(camera);
+      tap.style.left = ((v3.x + 1) / 2 * W) + 'px'; tap.style.top = ((1 - v3.y) / 2 * H) + 'px';
+    };
+    if (reduce) {
+      const still = () => frame(performance.now());
+      still(); addEventListener('scroll', () => requestAnimationFrame(still), { passive: true });
+      const h0 = hit; hit = () => { h0(); still(); };
+      const s0 = setRisk; setRisk = p => { s0(p); requestAnimationFrame(still); };
+    } else { const loop = now => { frame(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  }
+  tap.addEventListener('click', () => hit());
+
+  // ---------- risk meter (real churn rates from the notebook) ----------
+  const SIG = [
+    { k: 'contacts', name: ['التواصل مع البنك', 'Contacts with the bank'], lab: ['مرات التواصل في آخر 12 شهر', 'Contacts in the last 12 months'], ticks: [['0', '1', '2', '3', '4', '5', '6']],
+      v: [1.8, 7.2, 12.5, 20.1, 22.6, 33.5, 100], n: [399, 1499, 3227, 3380, 1392, 176, 54], def: 5,
+      note: ['كل الـ 54 عميل اللي تواصلوا 6 مرات ألغوا. غالباً شكاوى ما انحلت.', 'All 54 customers who made 6 contacts cancelled, most likely complaints that were never solved.'] },
+    { k: 'trans', name: ['عدد العمليات', 'Transactions'], lab: ['العمليات في آخر 12 شهر', 'Transactions in the last 12 months'], ticks: [['0-40', '41-60', '61-80', '80+']], v: [31.5, 37.0, 5.8, 1.2], n: null, def: 1,
+      note: ['حوالي ثلث اللي سووا 60 عملية أو أقل ألغوا. اللي فوق 80 عملية، 1% بس.', 'About a third of customers with 60 or fewer transactions cancelled. Above 80, only 1%.'] },
+    { k: 'bal', name: ['الرصيد المدوّر', 'Revolving balance'], lab: ['الرصيد المدوّر', 'Revolving balance'], ticks: [['صفر', 'عليه رصيد'], ['Zero', 'Has a balance']], v: [36, 10], n: [2470, null], def: 0,
+      note: ['العميل اللي ما عليه رصيد مدوّر ما يعتمد على البطاقة، فسهل يتركها.', 'A customer with no revolving balance does not rely on the card, so it is easy to drop.'] }
+  ];
+  const TX = (arr) => EN && arr[1] ? arr[1] : arr[0];
+  let cur = 0;
+  const rng = $('rng');
+  const drawTabs = () => { $('tabs').innerHTML = SIG.map((s, i) => `<button type="button" id="tab-${s.k}" data-i="${i}" aria-pressed="${i === cur}">${TX(s.name)}</button>`).join(''); };
+  const update = () => {
+    const s = SIG[cur], i = +rng.value, v = s.v[i];
+    $('rout').textContent = TX(s.ticks)[i];
+    $('gval').textContent = (Math.round(v * 10) / 10) + '%';
+    $('gval').style.color = v > 30 ? 'var(--coral)' : v > 12 ? '#ffd23e' : 'var(--acc)';
+    $('needle').style.transform = `rotate(${-90 + v / 100 * 180}deg)`;
+    $('gwho').textContent = s.n && s.n[i] ? L(`${s.n[i].toLocaleString('en-US')} عميل في هالمجموعة`, `${s.n[i].toLocaleString('en-US')} customers in this group`) : '';
+    snap();
+  };
+  const pick = (i, val) => {
+    cur = i; const s = SIG[i];
+    drawTabs();
+    rng.max = s.v.length - 1; rng.value = val ?? s.def;
+    $('rlab').textContent = TX(s.lab);
+    $('ticks').innerHTML = TX(s.ticks).map(x => `<span>${x}</span>`).join('');
+    $('note').textContent = TX(s.note);
+    update();
+  };
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
+  rng.addEventListener('input', update);
+
+  // ---------- live model ----------
+  const LF = [
+    { f: 'Total_Trans_Ct', ar: 'عدد العمليات بالسنة', en: 'Transactions per year', min: 10, max: 139, step: 1, fmt: v => v },
+    { f: 'Total_Trans_Amt', ar: 'مبلغ العمليات بالسنة ($)', en: 'Yearly spend ($)', min: 510, max: 18484, step: 10, fmt: v => '$' + Math.round(v).toLocaleString('en-US') },
+    { f: 'Total_Revolving_Bal', ar: 'الرصيد المدوّر ($)', en: 'Revolving balance ($)', min: 0, max: 2517, step: 1, fmt: v => '$' + Math.round(v).toLocaleString('en-US') },
+    { f: 'Total_Ct_Chng_Q4_Q1', ar: 'عمليات آخر ربع مقارنة بأوله (1 = نفس)', en: 'Q4 vs Q1 transactions (1 = same)', min: 0, max: 2, step: .01, fmt: v => (+v).toFixed(2) },
+    { f: 'Months_Inactive_12_mon', ar: 'أشهر بدون نشاط', en: 'Inactive months', min: 0, max: 6, step: 1, fmt: v => v },
+    { f: 'Total_Relationship_Count', ar: 'عدد منتجات العميل في البنك', en: 'Products held at the bank', min: 1, max: 6, step: 1, fmt: v => v }
+  ];
+  const PRE = {
+    stay: { Total_Trans_Ct: 71, Total_Trans_Amt: 4098, Total_Revolving_Bal: 1376, Total_Ct_Chng_Q4_Q1: .72, Months_Inactive_12_mon: 2, Total_Relationship_Count: 4 },
+    left: { Total_Trans_Ct: 43, Total_Trans_Amt: 2323, Total_Revolving_Bal: 0, Total_Ct_Chng_Q4_Q1: .53, Months_Inactive_12_mon: 3, Total_Relationship_Count: 3 }
+  };
+  const drawLive = keep => {
+    const vals = keep || Object.fromEntries(LF.map(x => [x.f, $('lv-' + x.f) ? +$('lv-' + x.f).value : PRE.stay[x.f]]));
+    $('lv').innerHTML = LF.map(x => `<div class="ctl"><label for="lv-${x.f}"><span>${L(x.ar, x.en)}</span><output id="lo-${x.f}"></output></label><input type="range" id="lv-${x.f}" min="${x.min}" max="${x.max}" step="${x.step}" value="${vals[x.f]}"></div>`).join('');
+    LF.forEach(x => { $('lv-' + x.f).value = vals[x.f]; });
+  };
+  let MODEL = null;
+  const predict = () => {
+    LF.forEach(x => { $('lo-' + x.f).textContent = x.fmt($('lv-' + x.f).value); });
+    snap();
+    if (!MODEL) return;
+    const xv = MODEL.median.slice();
+    LF.forEach(x => { xv[MODEL.idx[x.f]] = +$('lv-' + x.f).value; });
+    let s = 0;
+    for (const [F, Th, Lf, R, V] of MODEL.trees) { let i = 0; while (F[i] >= 0) i = xv[F[i]] <= Th[i] ? Lf[i] : R[i]; s += V[i]; }
+    const p = 1 / (1 + Math.exp(-s));
+    $('lprob').textContent = p < .01 ? '<1%' : p > .99 ? '>99%' : Math.round(p * 100) + '%';
+    $('lprob').style.color = p >= .5 ? 'var(--coral)' : p >= .25 ? '#e0a800' : 'var(--acc)';
+    $('lverd').textContent = p >= .5 ? L('خطر عالي: اتصل فيه هالشهر', 'High risk: call this month') : p >= .25 ? L('يستاهل متابعة', 'Worth watching') : L('خطر منخفض', 'Low risk');
+    $('lstat').textContent = L('احتمال الإلغاء من النموذج النهائي. فوق 50% يعتبره "بيلغي".', 'Chance of cancelling from the final model. Above 50% counts as "will cancel".');
+    setRisk(p);
+  };
+  $('lv').addEventListener('input', predict);
+  $('p-stay').addEventListener('click', () => { drawLive(PRE.stay); predict(); });
+  $('p-left').addEventListener('click', () => { drawLive(PRE.left); predict(); });
+  (async () => {
+    try {
+      const res = await fetch('model.json');
+      if (!res.ok) throw new Error(res.status);
+      const total = +res.headers.get('content-length') || 0;
+      const rd = res.body.getReader(); let got = 0, chunks = [];
+      for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+        $('lstat').textContent = L(`يحمّل النموذج… ${Math.round(got / 1024)} KB`, `Loading the model… ${Math.round(got / 1024)} KB`) + (total ? ` / ${Math.round(total / 1024)} KB` : ''); }
+      const m = JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+      m.idx = Object.fromEntries(m.features.map((f, i) => [f, i]));
+      MODEL = m; predict();
+    } catch (e) { $('lstat').textContent = L('ما قدرت أحمّل النموذج. جرّب تحدّث الصفحة.', 'Could not load the model. Try refreshing the page.'); }
+  })();
+
+  // ---------- importance (final LightGBM, share of gain) ----------
+  const IMP = [['Total_Trans_Ct', .3694], ['Total_Trans_Amt', .2284], ['Total_Revolving_Bal', .1001], ['Total_Ct_Chng_Q4_Q1', .0711], ['Total_Amt_Chng_Q4_Q1', .0636], ['Total_Relationship_Count', .0605], ['Customer_Age', .0249], ['Credit_Limit', .0235], ['Months_Inactive_12_mon', .0208], ['Months_on_book', .0117]];
+  $('imp').innerHTML = IMP.map(([l, v]) => `<div><code>${l}</code><i style="--w:${(v / .37 * 100).toFixed(1)}%"></i><span class="n">${(v * 100).toFixed(1)}%</span></div>`).join('');
+
+  // ---------- state kept across page reloads ----------
+  let ready = false;
+  function snap() {
+    if (!ready) return;
+    try { window.claude?.hot?.snapshot?.(() => ({ cur, val: +rng.value, live: Object.fromEntries(LF.map(x => [x.f, +$('lv-' + x.f).value])) })); } catch (e) {}
+  }
+  const start = d => { drawLive(d?.live || PRE.stay); pick(d?.cur ?? 0, d?.val); ready = true; predict(); };
+
+  // ---------- language ----------
+  const tr = en => {
+    EN = en;
+    root.lang = en ? 'en' : 'ar'; root.dir = en ? 'ltr' : 'rtl';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.dataset.ar === undefined) el.dataset.ar = el.innerHTML;
+      el.innerHTML = en ? el.dataset.en : el.dataset.ar;
+    });
+    document.querySelectorAll('[data-en-aria]').forEach(el => {
+      if (el.dataset.arAria === undefined) el.dataset.arAria = el.getAttribute('aria-label') || '';
+      el.setAttribute('aria-label', en ? el.dataset.enAria : el.dataset.arAria);
+    });
+    document.title = en ? 'Credit Card Churn Prediction | Abdalla Gamal' : 'توقّع إلغاء البطاقات الائتمانية | Credit Card Churn Prediction | عبدالله جمال';
+    $('lang').textContent = en ? 'عربي' : 'English'; $('lang').lang = en ? 'ar' : 'en';
+    $('dots').setAttribute('aria-label', L('فصول القصة', 'Story chapters'));
+    drawDots(); setStep(curStep);
+    if (ready) { drawLive(); pick(cur, +rng.value); predict(); }
+    paintTheme();
+    resizeStage();
+  };
+  $('lang').addEventListener('click', () => { tr(!EN); try { localStorage.setItem('churn-lang', EN ? 'en' : 'ar'); } catch (e) {} });
+
+  // ---------- dark / light ----------
+  const tbtn = $('theme');
+  const MOON = 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', SUN = 'M12 4V2M12 22v-2M4.9 4.9 3.5 3.5M20.5 20.5l-1.4-1.4M4 12H2M22 12h-2M4.9 19.1l-1.4 1.4M20.5 3.5l-1.4 1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z';
+  function paintTheme() {
+    const light = root.dataset.theme === 'light';
+    $('ticon').setAttribute('d', light ? MOON : SUN);
+    $('tlab').textContent = light ? L('داكن', 'Dark') : L('عادي', 'Light');
+    tbtn.setAttribute('aria-label', light ? L('حوّل للوضع الداكن', 'Switch to dark mode') : L('حوّل للوضع العادي', 'Switch to light mode'));
+    tbtn.setAttribute('aria-pressed', String(light));
+  }
+  const applyTheme = (th, save) => {
+    root.dataset.theme = th; paintTheme(); setThemeColors(th === 'light');
+    if (save) try { localStorage.setItem('churn-theme', th); } catch (e) {}
+  };
+  let savedT = null, savedL = null;
+  try { savedT = localStorage.getItem('churn-theme'); savedL = localStorage.getItem('churn-lang'); } catch (e) {}
+  applyTheme(savedT || 'dark', false);
+  tbtn.addEventListener('click', () => applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true));
+
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+  if (savedL === 'en') tr(true);
+}
+</script>
+</body>
+</html>
